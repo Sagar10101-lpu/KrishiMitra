@@ -1,0 +1,18 @@
+{
+  "model_name": "RandomForestRegressor",
+  "min_required_observations": 30,
+  "benchmark_mae_inr": 35.03,
+  "benchmark_rmse_inr": 42.72,
+  "benchmark_r2": 0.8462,
+  "features": [
+    "day_idx",
+    "lag_1",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "roll_mean_7",
+    "roll_std_7",
+    "sin_yr",
+    "cos_yr"
+  ]
+}

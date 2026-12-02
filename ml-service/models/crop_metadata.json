@@ -1,0 +1,860 @@
+{
+  "model_name": "RandomForestClassifier",
+  "feature_columns": [
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "ph",
+    "temperature",
+    "rainfall",
+    "soil_type",
+    "season",
+    "region"
+  ],
+  "classes": [
+    "Bajra",
+    "Chickpea",
+    "Chilli",
+    "Cotton",
+    "Groundnut",
+    "Jowar",
+    "Lentil",
+    "Maize",
+    "Mustard",
+    "Onion",
+    "Pigeonpea",
+    "Potato",
+    "Rice",
+    "Soybean",
+    "Sugarcane",
+    "Tomato",
+    "Turmeric",
+    "Wheat"
+  ],
+  "dataset_rows": 3240,
+  "holdout_accuracy": 0.8688,
+  "holdout_macro_f1": 0.8666,
+  "state_to_region": {
+    "Punjab": "North",
+    "Haryana": "North",
+    "Uttar Pradesh": "North",
+    "Uttarakhand": "North",
+    "Himachal Pradesh": "North",
+    "Rajasthan": "West",
+    "Gujarat": "West",
+    "Maharashtra": "West",
+    "Madhya Pradesh": "Central",
+    "Chhattisgarh": "Central",
+    "Bihar": "East",
+    "West Bengal": "East",
+    "Odisha": "East",
+    "Jharkhand": "East",
+    "Assam": "NorthEast",
+    "Andhra Pradesh": "South",
+    "Telangana": "South",
+    "Karnataka": "South",
+    "Tamil Nadu": "South",
+    "Kerala": "South"
+  },
+  "crop_profiles": {
+    "Rice": {
+      "n": [
+        70,
+        110
+      ],
+      "p": [
+        35,
+        60
+      ],
+      "k": [
+        35,
+        60
+      ],
+      "ph": [
+        5.5,
+        7.2
+      ],
+      "temp": [
+        22,
+        34
+      ],
+      "rainfall": [
+        140,
+        260
+      ],
+      "soils": [
+        "Alluvial",
+        "Clay",
+        "Laterite"
+      ],
+      "seasons": [
+        "Kharif",
+        "Rabi"
+      ],
+      "regions": [
+        "East",
+        "South",
+        "North",
+        "Central"
+      ],
+      "duration": "115\u2013140 days",
+      "water_req": "High",
+      "yield_qtl_per_acre": "18\u201324 qtl/acre",
+      "summary": "Thrives in warm, humid conditions with high moisture retention and adequate nitrogen."
+    },
+    "Wheat": {
+      "n": [
+        80,
+        125
+      ],
+      "p": [
+        40,
+        65
+      ],
+      "k": [
+        30,
+        55
+      ],
+      "ph": [
+        6.0,
+        7.8
+      ],
+      "temp": [
+        12,
+        24
+      ],
+      "rainfall": [
+        45,
+        105
+      ],
+      "soils": [
+        "Alluvial",
+        "Black",
+        "Clay"
+      ],
+      "seasons": [
+        "Rabi"
+      ],
+      "regions": [
+        "North",
+        "Central",
+        "West",
+        "East"
+      ],
+      "duration": "120\u2013145 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "16\u201322 qtl/acre",
+      "summary": "Cool-season cereal suited to fertile alluvial/clay soils with moderate winter moisture."
+    },
+    "Maize": {
+      "n": [
+        65,
+        105
+      ],
+      "p": [
+        35,
+        60
+      ],
+      "k": [
+        30,
+        50
+      ],
+      "ph": [
+        5.8,
+        7.5
+      ],
+      "temp": [
+        20,
+        32
+      ],
+      "rainfall": [
+        65,
+        135
+      ],
+      "soils": [
+        "Alluvial",
+        "Red",
+        "Black"
+      ],
+      "seasons": [
+        "Kharif",
+        "Rabi",
+        "Zaid"
+      ],
+      "regions": [
+        "South",
+        "Central",
+        "North",
+        "East",
+        "West"
+      ],
+      "duration": "95\u2013115 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "18\u201326 qtl/acre",
+      "summary": "Versatile crop performing well in well-drained soils across moderate rainfall zones."
+    },
+    "Cotton": {
+      "n": [
+        65,
+        110
+      ],
+      "p": [
+        30,
+        55
+      ],
+      "k": [
+        35,
+        65
+      ],
+      "ph": [
+        6.2,
+        8.2
+      ],
+      "temp": [
+        24,
+        36
+      ],
+      "rainfall": [
+        55,
+        115
+      ],
+      "soils": [
+        "Black",
+        "Alluvial",
+        "Red"
+      ],
+      "seasons": [
+        "Kharif"
+      ],
+      "regions": [
+        "West",
+        "Central",
+        "South",
+        "North"
+      ],
+      "duration": "150\u2013180 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "8\u201313 qtl/acre",
+      "summary": "Well-suited for deep black cotton soils with warm temperatures and moderate rainfall."
+    },
+    "Sugarcane": {
+      "n": [
+        110,
+        165
+      ],
+      "p": [
+        45,
+        80
+      ],
+      "k": [
+        55,
+        95
+      ],
+      "ph": [
+        6.0,
+        7.8
+      ],
+      "temp": [
+        24,
+        35
+      ],
+      "rainfall": [
+        110,
+        210
+      ],
+      "soils": [
+        "Alluvial",
+        "Black",
+        "Clay"
+      ],
+      "seasons": [
+        "Kharif",
+        "Rabi"
+      ],
+      "regions": [
+        "North",
+        "West",
+        "South"
+      ],
+      "duration": "300\u2013365 days",
+      "water_req": "High",
+      "yield_qtl_per_acre": "300\u2013420 qtl/acre",
+      "summary": "Long-duration cash crop requiring high nitrogen, potassium, and reliable irrigation."
+    },
+    "Soybean": {
+      "n": [
+        20,
+        45
+      ],
+      "p": [
+        45,
+        75
+      ],
+      "k": [
+        30,
+        55
+      ],
+      "ph": [
+        6.0,
+        7.5
+      ],
+      "temp": [
+        22,
+        32
+      ],
+      "rainfall": [
+        70,
+        140
+      ],
+      "soils": [
+        "Black",
+        "Red",
+        "Alluvial"
+      ],
+      "seasons": [
+        "Kharif"
+      ],
+      "regions": [
+        "Central",
+        "West",
+        "South"
+      ],
+      "duration": "90\u2013110 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "7\u201311 qtl/acre",
+      "summary": "Nitrogen-fixing oilseed pulse adapted to central/western black soils in Kharif."
+    },
+    "Groundnut": {
+      "n": [
+        18,
+        40
+      ],
+      "p": [
+        40,
+        65
+      ],
+      "k": [
+        35,
+        60
+      ],
+      "ph": [
+        5.8,
+        7.3
+      ],
+      "temp": [
+        23,
+        34
+      ],
+      "rainfall": [
+        50,
+        110
+      ],
+      "soils": [
+        "Sandy",
+        "Red",
+        "Alluvial"
+      ],
+      "seasons": [
+        "Kharif",
+        "Zaid"
+      ],
+      "regions": [
+        "West",
+        "South",
+        "Central"
+      ],
+      "duration": "105\u2013125 days",
+      "water_req": "Low-Medium",
+      "yield_qtl_per_acre": "8\u201312 qtl/acre",
+      "summary": "Prefers friable sandy or red loams that allow easy pegging and pod development."
+    },
+    "Mustard": {
+      "n": [
+        45,
+        80
+      ],
+      "p": [
+        25,
+        50
+      ],
+      "k": [
+        20,
+        45
+      ],
+      "ph": [
+        6.0,
+        7.8
+      ],
+      "temp": [
+        12,
+        23
+      ],
+      "rainfall": [
+        25,
+        65
+      ],
+      "soils": [
+        "Alluvial",
+        "Sandy",
+        "Black"
+      ],
+      "seasons": [
+        "Rabi"
+      ],
+      "regions": [
+        "North",
+        "West",
+        "Central",
+        "East"
+      ],
+      "duration": "110\u2013135 days",
+      "water_req": "Low",
+      "yield_qtl_per_acre": "6\u20139 qtl/acre",
+      "summary": "Low-water Rabi oilseed ideal for cool winters and light to medium alluvial soils."
+    },
+    "Chickpea": {
+      "n": [
+        15,
+        35
+      ],
+      "p": [
+        35,
+        60
+      ],
+      "k": [
+        20,
+        45
+      ],
+      "ph": [
+        6.2,
+        8.0
+      ],
+      "temp": [
+        14,
+        25
+      ],
+      "rainfall": [
+        25,
+        65
+      ],
+      "soils": [
+        "Black",
+        "Alluvial",
+        "Sandy"
+      ],
+      "seasons": [
+        "Rabi"
+      ],
+      "regions": [
+        "Central",
+        "West",
+        "North",
+        "South"
+      ],
+      "duration": "100\u2013125 days",
+      "water_req": "Low",
+      "yield_qtl_per_acre": "6\u20139 qtl/acre",
+      "summary": "Drought-tolerant Rabi pulse requiring minimal nitrogen and cool dry ripening."
+    },
+    "Pigeonpea": {
+      "n": [
+        18,
+        40
+      ],
+      "p": [
+        35,
+        60
+      ],
+      "k": [
+        25,
+        50
+      ],
+      "ph": [
+        5.8,
+        7.8
+      ],
+      "temp": [
+        23,
+        35
+      ],
+      "rainfall": [
+        55,
+        115
+      ],
+      "soils": [
+        "Red",
+        "Black",
+        "Alluvial"
+      ],
+      "seasons": [
+        "Kharif"
+      ],
+      "regions": [
+        "West",
+        "Central",
+        "South",
+        "East"
+      ],
+      "duration": "140\u2013180 days",
+      "water_req": "Low-Medium",
+      "yield_qtl_per_acre": "5\u20138 qtl/acre",
+      "summary": "Deep-rooted Kharif pulse (Tur/Arhar) resilient to dry spells in red and black soils."
+    },
+    "Bajra": {
+      "n": [
+        35,
+        65
+      ],
+      "p": [
+        20,
+        40
+      ],
+      "k": [
+        20,
+        40
+      ],
+      "ph": [
+        6.2,
+        8.3
+      ],
+      "temp": [
+        26,
+        38
+      ],
+      "rainfall": [
+        25,
+        65
+      ],
+      "soils": [
+        "Sandy",
+        "Red",
+        "Black"
+      ],
+      "seasons": [
+        "Kharif",
+        "Zaid"
+      ],
+      "regions": [
+        "West",
+        "North",
+        "South"
+      ],
+      "duration": "75\u201395 days",
+      "water_req": "Low",
+      "yield_qtl_per_acre": "8\u201312 qtl/acre",
+      "summary": "Heat- and drought-hardy millet tailored to low-rainfall sandy and dryland belts."
+    },
+    "Jowar": {
+      "n": [
+        40,
+        70
+      ],
+      "p": [
+        25,
+        45
+      ],
+      "k": [
+        25,
+        45
+      ],
+      "ph": [
+        6.0,
+        8.2
+      ],
+      "temp": [
+        24,
+        36
+      ],
+      "rainfall": [
+        35,
+        85
+      ],
+      "soils": [
+        "Black",
+        "Red",
+        "Sandy"
+      ],
+      "seasons": [
+        "Kharif",
+        "Rabi"
+      ],
+      "regions": [
+        "West",
+        "South",
+        "Central"
+      ],
+      "duration": "95\u2013115 days",
+      "water_req": "Low",
+      "yield_qtl_per_acre": "9\u201313 qtl/acre",
+      "summary": "Resilient millet suited to semi-arid black and red soil regions."
+    },
+    "Onion": {
+      "n": [
+        65,
+        100
+      ],
+      "p": [
+        40,
+        65
+      ],
+      "k": [
+        50,
+        85
+      ],
+      "ph": [
+        6.0,
+        7.5
+      ],
+      "temp": [
+        18,
+        30
+      ],
+      "rainfall": [
+        45,
+        95
+      ],
+      "soils": [
+        "Alluvial",
+        "Red",
+        "Black"
+      ],
+      "seasons": [
+        "Rabi",
+        "Kharif"
+      ],
+      "regions": [
+        "West",
+        "South",
+        "Central",
+        "North"
+      ],
+      "duration": "100\u2013130 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "80\u2013120 qtl/acre",
+      "summary": "High-value bulb crop needing balanced potassium and well-drained fertile soils."
+    },
+    "Potato": {
+      "n": [
+        85,
+        130
+      ],
+      "p": [
+        55,
+        85
+      ],
+      "k": [
+        70,
+        110
+      ],
+      "ph": [
+        5.2,
+        6.8
+      ],
+      "temp": [
+        13,
+        23
+      ],
+      "rainfall": [
+        45,
+        95
+      ],
+      "soils": [
+        "Alluvial",
+        "Sandy",
+        "Red"
+      ],
+      "seasons": [
+        "Rabi"
+      ],
+      "regions": [
+        "North",
+        "East",
+        "Central",
+        "West"
+      ],
+      "duration": "85\u2013110 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "85\u2013125 qtl/acre",
+      "summary": "Cool-weather tuber favoring slightly acidic loamy soils rich in potassium."
+    },
+    "Tomato": {
+      "n": [
+        75,
+        115
+      ],
+      "p": [
+        50,
+        80
+      ],
+      "k": [
+        55,
+        90
+      ],
+      "ph": [
+        5.8,
+        7.2
+      ],
+      "temp": [
+        19,
+        30
+      ],
+      "rainfall": [
+        50,
+        110
+      ],
+      "soils": [
+        "Red",
+        "Alluvial",
+        "Black"
+      ],
+      "seasons": [
+        "Kharif",
+        "Rabi",
+        "Zaid"
+      ],
+      "regions": [
+        "South",
+        "West",
+        "Central",
+        "East",
+        "North"
+      ],
+      "duration": "90\u2013120 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "100\u2013160 qtl/acre",
+      "summary": "Fast-growing horticultural crop performing strongly with balanced NPK and moderate warmth."
+    },
+    "Turmeric": {
+      "n": [
+        60,
+        95
+      ],
+      "p": [
+        40,
+        65
+      ],
+      "k": [
+        65,
+        105
+      ],
+      "ph": [
+        5.0,
+        6.8
+      ],
+      "temp": [
+        22,
+        32
+      ],
+      "rainfall": [
+        120,
+        220
+      ],
+      "soils": [
+        "Red",
+        "Laterite",
+        "Alluvial"
+      ],
+      "seasons": [
+        "Kharif"
+      ],
+      "regions": [
+        "South",
+        "East",
+        "NorthEast",
+        "West"
+      ],
+      "duration": "210\u2013260 days",
+      "water_req": "High",
+      "yield_qtl_per_acre": "20\u201330 qtl/acre (dry)",
+      "summary": "Warm, humid spice crop favoring well-drained red/laterite soils with strong potash."
+    },
+    "Chilli": {
+      "n": [
+        65,
+        100
+      ],
+      "p": [
+        40,
+        65
+      ],
+      "k": [
+        45,
+        75
+      ],
+      "ph": [
+        5.8,
+        7.5
+      ],
+      "temp": [
+        22,
+        33
+      ],
+      "rainfall": [
+        60,
+        125
+      ],
+      "soils": [
+        "Black",
+        "Red",
+        "Alluvial"
+      ],
+      "seasons": [
+        "Kharif",
+        "Rabi"
+      ],
+      "regions": [
+        "South",
+        "West",
+        "Central",
+        "East"
+      ],
+      "duration": "120\u2013150 days",
+      "water_req": "Medium",
+      "yield_qtl_per_acre": "10\u201316 qtl/acre (dry)",
+      "summary": "High-demand spice thriving in warm climates and fertile black or red loams."
+    },
+    "Lentil": {
+      "n": [
+        15,
+        32
+      ],
+      "p": [
+        32,
+        55
+      ],
+      "k": [
+        20,
+        40
+      ],
+      "ph": [
+        6.0,
+        7.6
+      ],
+      "temp": [
+        13,
+        24
+      ],
+      "rainfall": [
+        30,
+        70
+      ],
+      "soils": [
+        "Alluvial",
+        "Clay",
+        "Black"
+      ],
+      "seasons": [
+        "Rabi"
+      ],
+      "regions": [
+        "North",
+        "Central",
+        "East"
+      ],
+      "duration": "105\u2013125 days",
+      "water_req": "Low",
+      "yield_qtl_per_acre": "5\u20137 qtl/acre",
+      "summary": "Low-input Rabi pulse (Masoor) well adapted to northern and central alluvial plains."
+    }
+  }
+}
